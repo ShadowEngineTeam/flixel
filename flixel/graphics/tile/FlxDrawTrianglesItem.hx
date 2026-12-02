@@ -18,9 +18,11 @@ typedef DrawData<T> = openfl.Vector<T>;
 /**
  * @author Zaphod
  */
+#if !flash
 @:access(openfl.display.BitmapData)
 @:access(openfl.display3D.textures.TextureBase)
 @:access(openfl.display3D.backends.bgfx.textures.TextureBase)
+#end
 class FlxDrawTrianglesItem extends FlxDrawBaseItem<FlxDrawTrianglesItem>
 {
 	static inline final INDICES_PER_QUAD = 6;
@@ -189,43 +191,59 @@ class FlxDrawTrianglesItem extends FlxDrawBaseItem<FlxDrawTrianglesItem>
 			}
 
 			final alphaMultiplier = transform != null ? transform.alphaMultiplier : 1.0;
-			for (_ in 0...indicesLength)
-				alphas.push(alphaMultiplier);
-
+			final perVertexAlpha = colors != null && colors.length > 0;
+			var an:Int = alphas.length;
+			if (perVertexAlpha)
+			{
+				for (i in 0...indicesLength)
+					alphas[an++] = alphaMultiplier * (((colors[indices[i]] >> 24) & 0xFF) / 255);
+			}
+			else
+			{
+				for (i in 0...indicesLength)
+					alphas[an++] = alphaMultiplier;
+			}
+			
 			if (colored || hasColorOffsets)
 			{
 				if (colorMultipliers == null)
 					colorMultipliers = [];
-
+					
 				if (colorOffsets == null)
 					colorOffsets = [];
-
-				for (_ in 0...indicesLength)
+					
+				final rm = transform != null ? transform.redMultiplier : 1.0;
+				final gm = transform != null ? transform.greenMultiplier : 1.0;
+				final bm = transform != null ? transform.blueMultiplier : 1.0;
+				final ro = transform != null ? transform.redOffset : 0.0;
+				final go = transform != null ? transform.greenOffset : 0.0;
+				final bo = transform != null ? transform.blueOffset : 0.0;
+				final ao = transform != null ? transform.alphaOffset : 0.0;
+				
+				var mn:Int = colorMultipliers.length;
+				var on:Int = colorOffsets.length;
+				
+				for (i in 0...indicesLength)
 				{
 					if (perVertexAlpha)
 					{
-						colorMultipliers.push(transform.redMultiplier);
-						colorMultipliers.push(transform.greenMultiplier);
-						colorMultipliers.push(transform.blueMultiplier);
-
-						colorOffsets.push(transform.redOffset);
-						colorOffsets.push(transform.greenOffset);
-						colorOffsets.push(transform.blueOffset);
-						colorOffsets.push(transform.alphaOffset);
+						final vc:Int = colors[indices[i]];
+						colorMultipliers[mn++] = rm * (((vc >> 16) & 0xFF) / 255);
+						colorMultipliers[mn++] = gm * (((vc >> 8) & 0xFF) / 255);
+						colorMultipliers[mn++] = bm * ((vc & 0xFF) / 255);
 					}
 					else
 					{
-						colorMultipliers.push(1);
-						colorMultipliers.push(1);
-						colorMultipliers.push(1);
-
-						colorOffsets.push(0);
-						colorOffsets.push(0);
-						colorOffsets.push(0);
-						colorOffsets.push(0);
+						colorMultipliers[mn++] = rm;
+						colorMultipliers[mn++] = gm;
+						colorMultipliers[mn++] = bm;
 					}
-
-					colorMultipliers.push(1);
+					colorMultipliers[mn++] = 1;
+					
+					colorOffsets[on++] = ro;
+					colorOffsets[on++] = go;
+					colorOffsets[on++] = bo;
+					colorOffsets[on++] = ao;
 				}
 			}
 
