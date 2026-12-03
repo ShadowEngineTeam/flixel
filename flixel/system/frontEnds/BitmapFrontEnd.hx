@@ -8,9 +8,6 @@ import flixel.system.FlxAssets;
 import flixel.util.FlxColor;
 import openfl.Assets;
 import openfl.display.BitmapData;
-#if FLX_OPENGL_AVAILABLE
-import lime.graphics.opengl.GL;
-#end
 
 /**
  * Internal storage system to prevent graphics from being used repeatedly in memory.
@@ -22,10 +19,8 @@ class BitmapFrontEnd
 	#if FLX_OPENGL_AVAILABLE
 	/**
 	 * Returns the maximum allowed width and height (in pixels) for a texture.
-	 * This value is only available on hardware-accelerated targets that use OpenGL.
+	 * This value is only available on hardware-accelerated targets, which render with bgfx.
 	 * On unsupported targets, the returned value will always be -1.
-	 * 
-	 * @see https://opengl.gpuinfo.org/displaycapability.php?name=GL_MAX_TEXTURE_SIZE
 	 */
 	public var maxTextureSize(get, never):Int;
 	#end
@@ -361,16 +356,9 @@ class BitmapFrontEnd
 			{
 				_maxTextureSize = 0;
 			}
-			#if lime_bgfx
-			// A bgfx build of Lime has no OpenGL context to ask
-			else if (FlxG.stage.window.context.type == BGFX)
-			{
-				_maxTextureSize = FlxG.stage.window.context.bgfx.getCaps().limits.maxTextureSize;
-			}
-			#end
 			else
 			{
-				_maxTextureSize = cast GL.getParameter(GL.MAX_TEXTURE_SIZE);
+				_maxTextureSize = FlxG.stage.window.context.bgfx.getCaps().limits.maxTextureSize;
 			}
 		}
 			

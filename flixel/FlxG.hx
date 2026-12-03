@@ -615,7 +615,7 @@ class FlxG
 		#if !flash
 		renderMethod = switch (stage.window.context.type)
 		{
-			case OPENGL, OPENGLES, BGFX: DRAW_TILES;
+			case BGFX: DRAW_TILES;
 			default: BLITTING;
 		}
 		#else
