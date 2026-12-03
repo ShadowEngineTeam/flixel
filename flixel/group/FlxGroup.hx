@@ -3,6 +3,7 @@ package flixel.group;
 import flixel.FlxBasic;
 import flixel.FlxG;
 import flixel.group.FlxSpriteGroup.FlxTypedSpriteGroup;
+import flixel.math.FlxMath;
 import flixel.util.FlxArrayUtil;
 import flixel.util.FlxDestroyUtil;
 import flixel.util.FlxSignal.FlxTypedSignal;
@@ -481,6 +482,26 @@ class FlxTypedGroup<T:FlxBasic> extends FlxBasic implements IFlxGroupable<T>
 	public function refresh():Void
 	{
 		if (!useZIndex)
+			return;
+
+		// The stable sort would not move anything when the members are already in order, as after a remove
+		var last:Int = FlxMath.MIN_VALUE_INT;
+		var ordered:Bool = true;
+		for (member in members)
+		{
+			if (member == null)
+				continue;
+
+			final index:Int = member.zIndex;
+			if (index < last)
+			{
+				ordered = false;
+				break;
+			}
+			last = index;
+		}
+
+		if (ordered)
 			return;
 
 		sort(function(order:Int, a:T, b:T):Int
