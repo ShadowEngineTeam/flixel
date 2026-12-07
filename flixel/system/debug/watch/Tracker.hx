@@ -197,7 +197,11 @@ class Tracker extends Watch
 			addProfile(new TrackerProfile(FlxSwipe, ["ID", "startPosition", "endPosition", "distance", "angle", "duration"]));
 			#end
 			
+			#if openfl_2d_only
+			addProfile(new TrackerProfile(DisplayObject, ["scaleX", "scaleY", "mouseX", "mouseY", "rotation", "visible"], [FlxRect]));
+			#else
 			addProfile(new TrackerProfile(DisplayObject, ["z", "scaleX", "scaleY", "mouseX", "mouseY", "rotationX", "rotationY", "visible"], [FlxRect]));
+			#end
 			addProfile(new TrackerProfile(Point, null, [FlxBasePoint]));
 			addProfile(new TrackerProfile(Rectangle, null, [FlxRect]));
 			addProfile(new TrackerProfile(Matrix, ["a", "b", "c", "d", "tx", "ty"]));
