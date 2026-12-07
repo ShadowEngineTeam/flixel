@@ -525,6 +525,8 @@ class FlxTypedGroup<T:FlxBasic> extends FlxBasic implements IFlxGroupable<T>
 	
 	inline function getFirstHelper(func:T->Bool):Null<T>
 	{
+		if (members == null)
+			return null;
 		var result:T = null;
 		for (basic in members)
 		{
@@ -874,18 +876,21 @@ class FlxTypedGroup<T:FlxBasic> extends FlxBasic implements IFlxGroupable<T>
 	 */
 	public function forEachAlive(func:T->Void, recurse = false)
 	{
-		for (basic in members)
+		if (members != null)
 		{
-			if (basic != null && basic.exists && basic.alive)
+			for (basic in members)
 			{
-				if (recurse)
+				if (basic != null && basic.exists && basic.alive)
 				{
-					final group = resolveGroup(basic);
-					if (group != null)
-						group.forEachAlive(cast func, recurse);
+					if (recurse)
+					{
+						final group = resolveGroup(basic);
+						if (group != null)
+							group.forEachAlive(cast func, recurse);
+					}
+					
+					func(basic);
 				}
-				
-				func(basic);
 			}
 		}
 	}
