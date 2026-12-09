@@ -905,17 +905,72 @@ class FlxGamepad implements IFlxDestroyable
 	}
 	
 	/**
+	 * Returns whether the gamepad supports rumble.
+	 */
+	public function hasRumble():Bool
+	{
+		#if FLX_GAMEINPUT_API
+		return _device != null && _device.hasRumble();
+		#else
+		return false;
+		#end
+	}
+	
+	/**
 	 * Start a rumble effect.
 	 *
 	 * @param	lowFrequency  The intensity of the low frequency (left) rumble motor
 	 * @param	highFrequency The intensity of the high frequency (right) rumble motor
 	 * @param	duration      The length of the rumble effect in milliseconds
+	 * @return	Whether it was successful or not
 	 */
-	public function rumble(lowFrequency:Float, highFrequency:Float, duration:Int):Void
+	public function rumble(lowFrequency:Float, highFrequency:Float, duration:Int):Bool
 	{
 		#if FLX_GAMEINPUT_API
-		if (_device != null)
-			_device.rumble(lowFrequency, highFrequency, duration);
+		return _device != null && _device.rumble(lowFrequency, highFrequency, duration);
+		#else
+		return false;
+		#end
+	}
+	
+	/**
+	 * Returns whether the gamepad supports trigger rumble.
+	 */
+	public function hasRumbleTriggers():Bool
+	{
+		#if FLX_GAMEINPUT_API
+		return _device != null && _device.hasRumbleTriggers();
+		#else
+		return false;
+		#end
+	}
+	
+	/**
+	 * Start a trigger rumble effect.
+	 *
+	 * @param	lowFrequency  The intensity of the left trigger rumble motor
+	 * @param	highFrequency The intensity of the right trigger rumble motor
+	 * @param	duration      The length of the rumble effect in milliseconds
+	 * @return	Whether it was successful or not
+	 */
+	public function rumbleTriggers(lowFrequency:Float, highFrequency:Float, duration:Int):Bool
+	{
+		#if FLX_GAMEINPUT_API
+		return _device != null && _device.rumbleTriggers(lowFrequency, highFrequency, duration);
+		#else
+		return false;
+		#end
+	}
+	
+	/**
+	 * Returns whether the gamepad has a controllable LED.
+	 */
+	public function hasLED():Bool
+	{
+		#if FLX_GAMEINPUT_API
+		return _device != null && _device.hasLED();
+		#else
+		return false;
 		#end
 	}
 	
@@ -923,12 +978,14 @@ class FlxGamepad implements IFlxDestroyable
 	 * Update the LED color.
 	 * 
 	 * @param color The intensity of the color.
+	 * @return Whether it was successful or not
 	 */
-	public function setLED(color:FlxColor):Void
+	public function setLED(color:FlxColor):Bool
 	{
 		#if FLX_GAMEINPUT_API
-		if (_device != null)
-			_device.setLED(color.red, color.green, color.blue);
+		return _device != null && _device.setLED(color.red, color.green, color.blue);
+		#else
+		return false;
 		#end
 	}
 	
