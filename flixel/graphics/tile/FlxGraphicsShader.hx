@@ -9,6 +9,7 @@ class FlxGraphicsShader extends GraphicsShader
 		attribute vec4 colorMultiplier;
 		attribute vec4 colorOffset;
 		uniform bool hasColorTransform;
+		uniform float renderScale;
 	")
 	@:glVertexBody("
 		openfl_Alphav = openfl_Alpha * alpha;
@@ -71,5 +72,15 @@ class FlxGraphicsShader extends GraphicsShader
 	public function new()
 	{
 		super();
+	}
+
+	override function __update():Void
+	{
+		if (renderScale.value == null)
+			renderScale.value = [];
+
+		renderScale.value[0] = flixel.FlxG.stage.stageWidth / flixel.FlxG.width;
+
+		super.__update();
 	}
 }
