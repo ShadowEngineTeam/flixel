@@ -79,7 +79,7 @@ class FlxGraphicsShader extends GraphicsShader
 		if (renderScale.value == null)
 			renderScale.value = [];
 
-		renderScale.value[0] = flixel.FlxG.stage.stageWidth / flixel.FlxG.width;
+		renderScale.value[0] = flixel.FlxG.scaleMode.scale.x;
 
 		super.__update();
 	}
