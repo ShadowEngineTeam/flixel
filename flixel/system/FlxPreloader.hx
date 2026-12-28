@@ -8,6 +8,7 @@ import openfl.Lib;
 import openfl.text.TextField;
 import openfl.text.TextFormat;
 import flixel.FlxG;
+import lime.utils.Preloader as LimePreloader;
 
 @:keep @:bitmap("assets/images/preloader/light.png")
 private class GraphicLogoLight extends BitmapData {}
@@ -22,6 +23,7 @@ private class GraphicLogoCorners extends BitmapData {}
  */
 class FlxPreloader extends FlxBasePreloader
 {
+	var _usesLoadingScreen:Bool = false;
 	var _buffer:Sprite;
 	var _bmpBar:Bitmap;
 	var _text:TextField;
@@ -39,6 +41,11 @@ class FlxPreloader extends FlxBasePreloader
 	override public function new(MinDisplayTime:Float = 0, ?AllowedURLs:Array<String>):Void
 	{
 		super(MinDisplayTime, AllowedURLs);
+		
+		#if emscripten
+		// The page's loading screen is up already, a second one after it would only flash by
+		_usesLoadingScreen = LimePreloader.usesLoadingScreen = Type.getClass(this) == FlxPreloader;
+		#end
 	}
 	
 	/**
@@ -48,6 +55,9 @@ class FlxPreloader extends FlxBasePreloader
 	 */
 	override function create():Void
 	{
+		if (_usesLoadingScreen)
+			return;
+			
 		_buffer = new Sprite();
 		_buffer.scaleX = _buffer.scaleY = 2;
 		addChild(_buffer);
@@ -141,6 +151,12 @@ class FlxPreloader extends FlxBasePreloader
 	 */
 	override public function update(Percent:Float):Void
 	{
+		if (_usesLoadingScreen)
+		{
+			LimePreloader.setLoadingScreen(Std.string(FlxG.VERSION), Percent);
+			return;
+		}
+		
 		_bmpBar.scaleX = Percent * (_width - 8);
 		_text.text = Std.string(FlxG.VERSION) + " " + Std.int(Percent * 100) + "%";
 		
