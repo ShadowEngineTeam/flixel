@@ -473,7 +473,7 @@ class SoundFrontEnd
 			}
 		}
 
-		if (@:privateAccess AudioManager.active)
+		if (@:privateAccess AudioManager.__active)
 		{
 			_suspendedAudio = true;
 			AudioManager.suspend();
