@@ -43,7 +43,7 @@ class FlxPreloader extends FlxBasePreloader
 		super(MinDisplayTime, AllowedURLs);
 		
 		#if emscripten
-		// The page's loading screen is up already, a second one after it would only flash by
+		// The page draws this preloader, see assets/templates/webassembly/template/preloader
 		_usesLoadingScreen = LimePreloader.usesLoadingScreen = Type.getClass(this) == FlxPreloader;
 		#end
 	}
@@ -153,7 +153,7 @@ class FlxPreloader extends FlxBasePreloader
 	{
 		if (_usesLoadingScreen)
 		{
-			LimePreloader.setLoadingScreen(Std.string(FlxG.VERSION), Percent);
+			LimePreloader.setLoadingScreen(Std.string(FlxG.VERSION) + " " + Std.int(Percent * 100) + "%", Percent);
 			return;
 		}
 		
