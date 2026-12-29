@@ -26,6 +26,10 @@ class FlxAtlasFrames extends FlxFramesCollection
 	
 	override function destroy()
 	{
+		// Added frames are still used by the atlas they came from, which can be cached
+		if (frames != null && usedGraphics.length > 0)
+			frames = frames.filter((frame) -> frame.parent == parent || !usedGraphics.contains(frame.parent));
+			
 		while (usedGraphics.length > 0)
 			usedGraphics.shift().decrementUseCount();
 			
