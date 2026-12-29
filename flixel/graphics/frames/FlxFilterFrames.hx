@@ -180,6 +180,8 @@ class FlxFilterFrames extends FlxFramesCollection
 				
 			frameOffset.setTo(widthInc * 0.5, heightInc * 0.5);
 			
+			// The filters work there
+			@:privateAccess frame.parent.bitmap.__moveToGPU();
 			sourceFrame.paint(frame.parent.bitmap, frameOffset, true);
 		}
 	}

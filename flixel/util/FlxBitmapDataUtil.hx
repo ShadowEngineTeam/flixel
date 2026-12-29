@@ -1,6 +1,8 @@
 package flixel.util;
 
+import openfl.Vector;
 import openfl.display.BitmapData;
+import openfl.display.Shape;
 import openfl.geom.Point;
 import openfl.geom.Rectangle;
 import flixel.math.FlxAngle;
@@ -14,6 +16,8 @@ import flixel.math.FlxRect;
  */
 class FlxBitmapDataUtil
 {
+	static final partsShape = new Shape();
+	
 	static var matrix:FlxMatrix = new FlxMatrix();
 	
 	/**
@@ -275,8 +279,12 @@ class FlxBitmapDataUtil
 			rows = Std.int(rect.height);
 		}
 		
-		columns = Std.int(Math.max(columns, bitmapData.width));
-		rows = Std.int(Math.max(rows, bitmapData.height));
+		// Only the positions need the pixels here
+		if (!fetchPositions)
+		{
+			@:privateAccess bitmapData.__replaceColor(new Rectangle(startX, startY, columns, rows), color, newColor);
+			return [];
+		}
 		
 		var row:Int = 0;
 		var column:Int = 0;
@@ -363,28 +371,78 @@ class FlxBitmapDataUtil
 		var result = new BitmapData(Std.int(region.width + (numHorizontalFrames - 1) * spaceX + 2 * numHorizontalFrames * borderX),
 			Std.int(region.height + (numVerticalFrames - 1) * spaceY + 2 * numVerticalFrames * borderY), true, FlxColor.TRANSPARENT);
 			
-		result.lock();
-		var tempRect:Rectangle = new Rectangle(0, 0, frameWidth, frameHeight);
-		var tempPoint:Point = new Point();
+		// Each tile, and around it its outermost pixels stretched over the border
+		var rects = new Vector<Float>();
+		var transforms = new Vector<Float>();
 		
-		// insert spaces
 		for (i in 0...numHorizontalFrames)
 		{
-			tempPoint.x = i * (frameWidth + spaceX + 2 * borderX) + borderX;
-			tempRect.x = i * frameWidth + region.x;
+			var x = i * (frameWidth + spaceX + 2 * borderX);
+			var sourceX = i * frameWidth + region.x;
 			
 			for (j in 0...numVerticalFrames)
 			{
-				tempPoint.y = j * (frameHeight + spaceY + 2 * borderY) + borderY;
-				tempRect.y = j * frameHeight + region.y;
-				result.copyPixels(bitmapData, tempRect, tempPoint);
+				var y = j * (frameHeight + spaceY + 2 * borderY);
+				var sourceY = j * frameHeight + region.y;
+				
+				for (column in 0...3)
+				{
+					var width = column == 1 ? frameWidth : 1;
+					var fullWidth = column == 1 ? frameWidth : borderX;
+					
+					for (row in 0...3)
+					{
+						var height = row == 1 ? frameHeight : 1;
+						var fullHeight = row == 1 ? frameHeight : borderY;
+						if (fullWidth == 0 || fullHeight == 0)
+							continue;
+							
+						addPart(rects, transforms, sourceX + (column == 2 ? frameWidth - 1 : 0), sourceY + (row == 2 ? frameHeight - 1 : 0), width, height,
+							x + (column == 0 ? 0 : borderX + (column == 2 ? frameWidth : 0)),
+							y + (row == 0 ? 0 : borderY + (row == 2 ? frameHeight : 0)), fullWidth / width, fullHeight / height);
+					}
+				}
 			}
 		}
-		result.unlock();
 		
-		// copy borders
-		copyBorderPixels(result, frameWidth, frameHeight, spaceX, spaceY, borderX, borderY, numHorizontalFrames, numVerticalFrames);
+		drawParts(result, bitmapData, rects, transforms);
 		return result;
+	}
+	
+	/**
+	 * Adds a part of an image for `drawParts()`.
+	 */
+	public static function addPart(rects:Vector<Float>, transforms:Vector<Float>, sourceX:Float, sourceY:Float, width:Float, height:Float, x:Float, y:Float,
+			scaleX = 1.0, scaleY = 1.0):Void
+	{
+		rects.push(sourceX);
+		rects.push(sourceY);
+		rects.push(width);
+		rects.push(height);
+		transforms.push(scaleX);
+		transforms.push(0);
+		transforms.push(0);
+		transforms.push(scaleY);
+		transforms.push(x);
+		transforms.push(y);
+	}
+	
+	/**
+	 * Draws many parts of an image at once on the GPU, which is a lot faster than to copy them one by one.
+	 *
+	 * @param   dest         The image to draw onto.
+	 * @param   source       The image the parts are from.
+	 * @param   rects        The parts, as in `Graphics.drawQuads()`.
+	 * @param   transforms   Where each of them goes, as in `Graphics.drawQuads()`.
+	 */
+	public static function drawParts(dest:BitmapData, source:BitmapData, rects:Vector<Float>, transforms:Vector<Float>):Void
+	{
+		partsShape.graphics.clear();
+		partsShape.graphics.beginBitmapFill(source, null, false, false);
+		partsShape.graphics.drawQuads(rects, null, transforms);
+		partsShape.graphics.endFill();
+		dest.draw(partsShape);
+		partsShape.graphics.clear();
 	}
 	
 	/**

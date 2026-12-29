@@ -10,6 +10,7 @@ import openfl.geom.Matrix;
 import openfl.geom.Point;
 import openfl.geom.Rectangle;
 import flixel.math.FlxAngle;
+import flixel.math.FlxMath;
 
 /**
  * Adds a set of color gradient creation / rendering functions
@@ -67,6 +68,23 @@ class FlxGradient
 	public static function createGradientArray(width:Int, height:Int, colors:Array<FlxColor>, chunkSize:UInt = 1, rotation:Int = 90,
 			interpolate:Bool = true):Array<FlxColor>
 	{
+		if (rotation == 90 && chunkSize == 1 && interpolate)
+		{
+			// Nothing but steps from one color to the next, so there is no need to draw it
+			var ratios = createGradientMatrix(width, height, colors, chunkSize, rotation).ratio;
+			return [
+				for (y in 0...FlxMath.maxInt(height, 1))
+				{
+					var position = (y + 0.5) / FlxMath.maxInt(height, 1) * 255;
+					var i = 0;
+					while (i < colors.length - 2 && position > ratios[i + 1])
+						i++;
+						
+					colors.length == 1 ? colors[0] : FlxColor.interpolate(colors[i], colors[i + 1], (position - ratios[i]) / (ratios[i + 1] - ratios[i]));
+				}
+			];
+		}
+		
 		var data:BitmapData = createGradientBitmapData(width, height, colors, chunkSize, rotation, interpolate);
 		var result = new Array<Int>();
 		

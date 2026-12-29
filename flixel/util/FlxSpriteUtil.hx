@@ -62,6 +62,7 @@ class FlxSpriteUtil
 		}
 		
 		data = data.clone();
+		@:privateAccess data.__moveToGPU();
 		data.copyChannel(maskData, new Rectangle(0, 0, data.width, data.height), new Point(), BitmapDataChannel.ALPHA, BitmapDataChannel.ALPHA);
 		output.pixels = data;
 		return output;
@@ -84,6 +85,7 @@ class FlxSpriteUtil
 	{
 		sprite.drawFrame();
 		var data:BitmapData = sprite.pixels.clone();
+		@:privateAccess data.__moveToGPU();
 		data.copyChannel(mask.pixels, new Rectangle(0, 0, sprite.width, sprite.height), new Point(), BitmapDataChannel.ALPHA, BitmapDataChannel.ALPHA);
 		output.pixels = data;
 		return output;
