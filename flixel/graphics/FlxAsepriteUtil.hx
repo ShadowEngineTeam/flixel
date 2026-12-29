@@ -104,7 +104,8 @@ class FlxAsepriteUtil
 				animations.addByPrefix(name, name + tagSuffix, 30, tag.repeat.loops);
 				// Animations aren't added if no frames are found
 				final anim = animations.getByName(name);
-				setFramesDirection(anim.frames, tag.direction);
+				if (anim != null)
+					setFramesDirection(anim.frames, tag.direction);
 				final actualFrames = anim == null ? 0 : anim.numFrames;
 				if (actualFrames != expectedFrames)
 				{

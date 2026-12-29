@@ -643,7 +643,6 @@ class FlxCamera extends FlxBasic
 			itemToReturn = new FlxDrawQuadsItem();
 		}
 		
-		// TODO: catch this error when the dev actually messes up, not in the draw phase
 		if (graphic.isDestroyed)
 			throw 'Cannot queue ${graphic.key}. This sprite was destroyed.';
 			

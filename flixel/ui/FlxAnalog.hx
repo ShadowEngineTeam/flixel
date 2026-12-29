@@ -239,18 +239,17 @@ class FlxAnalog extends FlxSpriteContainer
 		{
 			for (touch in FlxG.touches.list)
 			{
-				var touchInserted:Bool = false;
+				var taken:Bool = false;
 				
+				// Check whether the pointer is already taken by another analog.
 				for (analog in _analogs)
 				{
-					// Check whether the pointer is already taken by another analog.
-					// TODO: check this place. This line was 'if (analog != this && analog._currentTouch != touch && touchInserted == false)'
-					if (analog == this && analog._currentTouch != touch && !touchInserted)
-					{
-						_tempTouches.push(touch);
-						touchInserted = true;
-					}
+					if (analog != this && analog._currentTouch == touch)
+						taken = true;
 				}
+				
+				if (!taken)
+					_tempTouches.push(touch);
 			}
 		}
 		

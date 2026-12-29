@@ -575,7 +575,6 @@ class FlxTypedTilemap<Tile:FlxTile> extends FlxBaseTilemap<Tile>
 		final minTileY = getRowAt(camera.viewTop - scrollOffsetY, true);
 		final maxTileX = getColumnAt(camera.viewRight - scrollOffsetX, true);
 		final maxTileY = getRowAt(camera.viewBottom - scrollOffsetY, true);
-		// TODO: add forEachInBounds/Rect or something
 		
 		final rect = FlxRect.get(0, 0, scaledTileWidth, scaledTileHeight);
 		for (row in minTileY...maxTileY + 1)

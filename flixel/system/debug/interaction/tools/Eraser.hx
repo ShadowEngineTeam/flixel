@@ -54,7 +54,7 @@ class Eraser extends Tool
 				
 			if ((member is FlxTypedGroup))
 			{
-				// TODO: walk in the group, removing all members.
+				findAndDelete(cast member, remove);
 			}
 			else
 			{

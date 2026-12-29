@@ -1795,7 +1795,6 @@ class FlxCallbackPoint extends FlxBasePoint
 	{
 		super();
 		
-		// TODO: operator overloading?
 		if (setXCallback != null && setYCallback == null && setXYCallback == null)
 		{
 			_setXYCallback = setXCallback;

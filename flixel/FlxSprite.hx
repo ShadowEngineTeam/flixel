@@ -142,8 +142,6 @@ class FlxSprite extends FlxObject
 	 */
 	public var animation:FlxAnimationController;
 	
-	// TODO: maybe convert this var to property...
-	
 	/**
 	 * The current display state of the sprite including current animation frame,
 	 * tint, flip etc... may be `null` unless `useFramePixels` is `true`.
@@ -889,7 +887,7 @@ class FlxSprite extends FlxObject
 	
 	function drawFrameComplex(frame:FlxFrame, camera:FlxCamera):Void
 	{
-		final matrix = this._matrix; // TODO: Just use local?
+		final matrix = this._matrix;
 		frame.prepareMatrix(matrix, FlxFrameAngle.ANGLE_0, checkFlipX(), checkFlipY());
 		matrix.translate(-origin.x, -origin.y);
 		matrix.scale(scale.x, scale.y);

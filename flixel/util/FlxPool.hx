@@ -102,7 +102,6 @@ class FlxPool<T:IFlxDestroyable> implements IFlxPool<T>
 	
 	public function putUnsafe(obj:T):Void
 	{
-		// TODO: remove null check and make private?
 		if (obj != null)
 			putHelper(obj);
 	}

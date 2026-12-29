@@ -247,7 +247,7 @@ class BitmapFrontEnd
 		if (graphic != null)
 		{
 			removeKey(graphic.key);
-			// TODO: find causes of this, and prevent crashes from double graphic destroys
+			// Destroying a graphic can come back here, as can a sprite that still holds one that is gone
 			if (!graphic.isDestroyed)
 				graphic.destroy();
 		}
@@ -264,7 +264,7 @@ class BitmapFrontEnd
 			var obj = get(key);
 			removeKey(key);
 			
-			if (obj != null)
+			if (obj != null && !obj.isDestroyed)
 				obj.destroy();
 		}
 	}
@@ -323,7 +323,7 @@ class BitmapFrontEnd
 			var obj = get(key);
 			removeKey(key);
 			
-			if (obj != null)
+			if (obj != null && !obj.isDestroyed)
 				obj.destroy();
 		}
 	}

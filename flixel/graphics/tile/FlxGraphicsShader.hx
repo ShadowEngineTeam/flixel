@@ -29,7 +29,7 @@ class FlxGraphicsShader extends GraphicsShader
 		}
 	")
 	@:glFragmentHeader("
-		uniform bool hasTransform;  // TODO: Is this still needed? Apparently, yes!
+		uniform bool hasTransform;  // Still needed: sprites without a color transform set it
 		uniform bool hasColorTransform;
 		vec4 flixel_sampleBitmap(sampler2D bitmap, vec2 coord)
 		{
