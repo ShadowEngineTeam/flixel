@@ -133,6 +133,8 @@ class FlxDefines
 		checkDefines();
 		if (defined("flash"))
 			checkSwfVersion();
+		if (defined("emscripten"))
+			writePreloaderVersion();
 		#end
 		
 		defineInversions();
@@ -144,6 +146,26 @@ class FlxDefines
 		#if (flixel_ui >= "2.6.0")
 		flixel.addons.ui.system.macros.FlxUIDefines.run();
 		#end
+	}
+	
+	/**
+	 * Gives the web page's `FlxPreloader` the text of `FlxG.VERSION`, which it shows before the game is there to tell it.
+	 */
+	static function writePreloaderVersion()
+	{
+		var css = Path.join([Compiler.getOutput(), "../bin/preloader/flixel.system.FlxPreloader.css"]);
+		if (!sys.FileSystem.exists(css))
+			return;
+		
+		var sha = "";
+		try
+		{
+			sha = FlxGitSHA.getGitSHA(FlxGitSHA.getLibraryPath("flixel"));
+		}
+		catch (_:Dynamic) {} // the text goes without it, as FlxVersion does
+		
+		var version = "HaxeFlixel " + Context.definedValue("flixel") + (sha == "" ? "" : "@" + sha.substring(0, 7));
+		sys.io.File.saveContent(css, ~/"HaxeFlixel [^"]*"/.replace(sys.io.File.getContent(css), '"$version "'));
 	}
 	
 	static function checkCompatibility()

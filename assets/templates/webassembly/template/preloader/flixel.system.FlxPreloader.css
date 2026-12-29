@@ -21,4 +21,12 @@
 #statusLabel { position: absolute; left: calc(8px + env(safe-area-inset-left)); bottom: 26px; color: #5f6aff; font: 16px/1 "Nokia Cellphone FC Small", monospace; white-space: nowrap; }
 #statusBar { position: absolute; left: 8px; right: 8px; bottom: 8px; width: auto; height: 14px; border-radius: 0; background: none; }
 #statusFill { border-radius: 0; background: #5f6aff; }
-#statusDots { display: none; }
+
+/* One text and one long bar for all of the loading, where the page has them for each step. The .wasm takes 70% of the
+   bar, and the assets the rest. The build (FlxDefines) puts the version after "HaxeFlixel" */
+#statusText, #statusSize, #statusDots { display: none; }
+#status { --whole: calc(70 + var(--progress, 0) * 30); }
+#status[data-step="1"] { --whole: calc(var(--progress, 0) * 70); }
+#status[data-step="2"] { --whole: 70; }
+#statusLabel:after { counter-reset: whole calc(var(--whole)); content: "HaxeFlixel " counter(whole) "%"; }
+#statusBar:not(.indeterminate) #statusFill { width: calc(var(--whole) * 1%) !important; }
