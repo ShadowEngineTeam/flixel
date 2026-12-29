@@ -332,11 +332,12 @@ class SoundFrontEnd
 			music = null;
 		}
 		
-		for (sound in list.members)
+		for (sound in list.members.copy())
 		{
 			if (sound != null && (forceDestroy || !sound.persist))
 			{
 				sound.destroy();
+				list.remove(sound, true);
 			}
 		}
 
