@@ -37,6 +37,15 @@ class FlxTypedSpriteContainer<T:FlxSprite> extends FlxTypedSpriteGroup<T>
 		group = new SpriteContainer<T>(this, maxSize);
 	}
 	
+	override function destroy():Void
+	{
+		// The group inside gives this container as its own and would ask to be removed from it, but it is not a sprite
+		if (container != null)
+			container.remove(this);
+		
+		super.destroy();
+	}
+	
 	@:access(flixel.FlxCamera)
 	override function draw():Void
 	{

@@ -53,6 +53,8 @@ class FlxDrawBaseItem<T>
 	public function reset():Void
 	{
 		graphics = null;
+		// The items are kept for reuse, and a shader holds on to its bitmaps
+		shader = null;
 		antialiasing = false;
 		nextTyped = null;
 		next = null;
