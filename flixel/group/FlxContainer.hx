@@ -33,9 +33,10 @@ class FlxTypedContainer<T:FlxBasic> extends FlxTypedGroup<T>
 	
 	override function onMemberAdd(member:T)
 	{
-		// remove from previous container
-		if (member.container != null)
-			member.container.remove(member);
+		// remove from previous container, but not from plain groups
+		final previous:Dynamic = member.container;
+		if (previous != null && (!Std.isOfType(previous, FlxTypedGroup) || Std.isOfType(previous, FlxTypedContainer)))
+			previous.remove(member);
 			
 		member.container = (cast this : FlxContainer);
 		super.onMemberAdd(member);

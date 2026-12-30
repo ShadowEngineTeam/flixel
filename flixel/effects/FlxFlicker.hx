@@ -54,9 +54,19 @@ class FlxFlicker implements IFlxDestroyable
 			Interval = FlxG.elapsed;
 		}
 		
+		// A state switch clears the timers, so the flickers would never end
+		if (!FlxG.signals.preStateSwitch.has(stopAll))
+			FlxG.signals.preStateSwitch.add(stopAll);
+			
 		var flicker:FlxFlicker = _pool.get();
 		flicker.start(Object, Duration, Interval, EndVisibility, CompletionCallback, ProgressCallback);
 		return _boundObjects[Object] = flicker;
+	}
+	
+	static function stopAll():Void
+	{
+		for (flicker in [for (flicker in _boundObjects) flicker])
+			flicker.stop();
 	}
 	
 	/**
