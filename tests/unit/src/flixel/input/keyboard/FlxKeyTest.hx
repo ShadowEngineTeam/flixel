@@ -18,4 +18,12 @@ class FlxKeyTest extends FlxTest
 	{
 		Assert.isFalse(FlxG.keys.pressed.ANY);
 	}
+	
+	@Test
+	function testLayoutKeys():Void
+	{
+		Assert.areEqual("ş", (0x15F : FlxKey).toString());
+		Assert.areEqual(0x15F, (FlxKey.fromString("ş") : Int));
+		Assert.isTrue(FlxG.keys.checkStatus(0x15F, RELEASED));
+	}
 }

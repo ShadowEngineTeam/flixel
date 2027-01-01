@@ -113,15 +113,27 @@ enum abstract FlxKey(Int) from Int to Int
 	var NUMPADSLASH = 111;
 	
 	@:from
-	public static inline function fromString(s:String)
+	public static function fromString(s:String):FlxKey
 	{
-		s = s.toUpperCase();
-		return fromStringMap.exists(s) ? fromStringMap.get(s) : NONE;
+		final upper = s.toUpperCase();
+		if (fromStringMap.exists(upper))
+			return fromStringMap.get(upper);
+		
+		return s.length == 1 && isLayoutKey(s.charCodeAt(0)) ? s.charCodeAt(0) : NONE;
+	}
+	
+	/**
+	 * Whether this is a key that only some keyboard layouts have, like `ş`, `ü` or the `<` next to the left shift.
+	 * The value of such a key is the character it types.
+	 */
+	public static inline function isLayoutKey(code:Int):Bool
+	{
+		return !toStringMap.exists(code) && (code == "<".code || (code > 0x7F && code <= 0xFFFF));
 	}
 	
 	@:to
 	public inline function toString():String
 	{
-		return toStringMap.get(this);
+		return isLayoutKey(this) ? String.fromCharCode(this) : toStringMap.get(this);
 	}
 }

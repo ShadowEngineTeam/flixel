@@ -128,6 +128,23 @@ class FlxKeyboard extends FlxKeyManager<FlxKey, FlxKeyList>
 		#end
 	}
 	
+	#if !html5
+	/**
+	 * Adds keys that only some keyboard layouts have when they are first needed.
+	 */
+	override function getKey(KeyCode:Int):FlxKeyInput
+	{
+		var key = super.getKey(KeyCode);
+		if (key == null && FlxKey.isLayoutKey(KeyCode))
+		{
+			key = new FlxKeyInput(KeyCode);
+			_keyListArray.push(key);
+			_keyListMap.set(KeyCode, key);
+		}
+		return key;
+	}
+	#end
+	
 	override function resolveKeyCode(e:KeyboardEvent):Int
 	{
 		#if web

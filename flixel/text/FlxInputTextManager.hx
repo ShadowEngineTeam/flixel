@@ -179,8 +179,8 @@ class FlxInputTextManager extends FlxBasic
 		FlxG.stage.focus = FlxG.stage;
 		#end
 		
-		// Modifier used for commands like cut, copy and paste
-		final commandPressed = _mac ? modifier.metaKey : modifier.ctrlKey;
+		// Modifier used for commands like cut, copy and paste. AltGr is ctrl and alt on Windows, and types characters
+		final commandPressed = _mac ? modifier.metaKey : modifier.ctrlKey && !modifier.altKey;
 		
 		// Modifier used to move one word over
 		final wordModPressed = modifier.altKey;

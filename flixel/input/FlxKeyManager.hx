@@ -178,7 +178,7 @@ class FlxKeyManager<Key:Int, KeyList:FlxBaseKeyList> implements IFlxInputManager
 			}
 		}
 		
-		if (_keyListMap.exists(KeyCode))
+		if (getKey(KeyCode) != null)
 		{
 			return checkStatusUnsafe(KeyCode, Status);
 		}
@@ -397,7 +397,7 @@ class FlxKeyManager<Key:Int, KeyList:FlxBaseKeyList> implements IFlxInputManager
 	/**
 	 * Return a key from the key list, if found. Will return null if not found.
 	 */
-	inline function getKey(KeyCode:Int):FlxInput<Key>
+	function getKey(KeyCode:Int):FlxInput<Key>
 	{
 		return _keyListMap.get(KeyCode);
 	}
