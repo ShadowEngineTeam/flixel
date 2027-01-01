@@ -128,7 +128,6 @@ class FlxKeyboard extends FlxKeyManager<FlxKey, FlxKeyList>
 		#end
 	}
 	
-	#if !html5
 	/**
 	 * Adds keys that only some keyboard layouts have when they are first needed.
 	 */
@@ -143,7 +142,6 @@ class FlxKeyboard extends FlxKeyManager<FlxKey, FlxKeyList>
 		}
 		return key;
 	}
-	#end
 	
 	override function resolveKeyCode(e:KeyboardEvent):Int
 	{
