@@ -119,21 +119,21 @@ enum abstract FlxKey(Int) from Int to Int
 		if (fromStringMap.exists(upper))
 			return fromStringMap.get(upper);
 		
-		return s.length == 1 && isLayoutKey(s.charCodeAt(0)) ? s.charCodeAt(0) : NONE;
+		return s.length == 1 ? 0x10000 + s.charCodeAt(0) : NONE;
 	}
 	
 	/**
-	 * Whether this is a key that only some keyboard layouts have, like `ş`, `ü` or the `<` next to the left shift.
-	 * The value of such a key is the character it types.
+	 * Whether this is a key that only some keyboard layouts have, like `ş`, `#` or the `<` next to the left shift.
+	 * The value of such a key is 0x10000 and the character it types.
 	 */
 	public static inline function isLayoutKey(code:Int):Bool
 	{
-		return !toStringMap.exists(code) && (code == "<".code || (code > 0x7F && code <= 0xFFFF));
+		return code >> 16 == 1;
 	}
 	
 	@:to
 	public inline function toString():String
 	{
-		return isLayoutKey(this) ? String.fromCharCode(this) : toStringMap.get(this);
+		return isLayoutKey(this) ? String.fromCharCode(this & 0xFFFF) : toStringMap.get(this);
 	}
 }

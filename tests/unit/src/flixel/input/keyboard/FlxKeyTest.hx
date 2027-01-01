@@ -22,8 +22,8 @@ class FlxKeyTest extends FlxTest
 	@Test
 	function testLayoutKeys():Void
 	{
-		Assert.areEqual("ş", (0x15F : FlxKey).toString());
-		Assert.areEqual(0x15F, (FlxKey.fromString("ş") : Int));
-		Assert.isTrue(FlxG.keys.checkStatus(0x15F, RELEASED));
+		Assert.areEqual("ş", (0x1015F : FlxKey).toString());
+		Assert.areEqual(0x1015F, (FlxKey.fromString("ş") : Int));
+		Assert.isTrue(FlxG.keys.checkStatus(0x1015F, RELEASED));
 	}
 }
